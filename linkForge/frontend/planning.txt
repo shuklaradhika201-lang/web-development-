@@ -1,0 +1,88 @@
+LinkForge is a URL-shortening platform where users can convert long URLs into short, shareable links and track how those links perform.
+We'll support two types of users:
+- Guest users: Can shorten URLs without creating an account.
+- Registered users: Can shorten URLs, access their dashboard, manage links and view analytics.
+
+we are building 6 pages here - home , login , register , dashboard , link details , not found 
+
+home page :-
+A. Navbar
+- LinkForge logo
+- Home
+- Features
+- Login
+- Get Started
+
+B. Hero Section
+Main heading:
+"Shorten Your Links. Amplify Your Reach."
+Subtitle:
+"Create shorter, smarter and trackable links in seconds."
+
+C. URL Shortener Section
+- Long URL input field
+- Shorten URL button
+- Generated short URL result
+- Copy button
+
+D. Features Section
+Three feature cards:
+1. Fast & Simple – Generate short links instantly.
+2. Link Management – Organize all your links in one place.
+3. Analytics – Track clicks and understand engagement.
+
+E. Footer
+- About
+- Contact
+- Privacy Policy
+- Terms & Conditions
+
+
+Page 2: Login Page
+Elements:
+- LinkForge logo
+- Welcome back heading
+- Email input
+- Password input
+- Login button
+- Forgot password (later)
+- Link to Register page
+
+Page 3: Registration Page
+Elements:
+- Full name
+- Email
+- Password
+- Confirm password
+- Create Account button
+- Link to Login page
+Keep the design consistent with the Login page.
+
+Page 4: Dashboard
+Suggested layout:
+
+A. Sidebar
+- Overview
+- My Links
+- Analytics
+- Settings (later)
+B. Top Navigation
+- Search
+- User profile
+- Logout
+C. Overview Cards
+- Total Links
+- Total Clicks
+- Active Links
+D. Create Short Link
+- Long URL input
+- Shorten button
+E. My Links Table
+
+Page 5: Link Details & Analytics
+
+Page 6: Not Found Page
+A simple 404 page:
+- 404 heading
+- "Oops! This page doesn't exist."
+- Back to Home button
