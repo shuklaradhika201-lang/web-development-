@@ -1,0 +1,256 @@
+problem statement :-
+People frequently share long URLs that:
+- Are difficult to remember.
+- Look messy when shared.
+- Take up unnecessary space.
+- Are difficult to manage when shared across platforms.
+Our solution is a URL-shortening platform that converts long URLs into compact, manageable links.
+
+core functionalities:-
+Basic or must have = URL shortening , URL redirections , unique short code , copr URL , user registration , user login , user dashboard , click tracking 
+Advance = custom alias , qr code genration , link expiration , analytics
+
+
+Types of user :-
+1. Guest User
+- Can shorten URLs without registration.
+- Can copy generated URLs.
+- Can use the generated short links.
+2. Registered User
+- Can create an account.
+- Can shorten URLs.
+- Can manage previously generated URLs.
+- Can view click statistics.
+- Can customize short URLs.
+
+
+System Architecture & Application Workflow
+
+What is Software Architecture?
+Study:
+- What is software architecture?
+- Why do applications need architecture?
+- What are the components of an application?
+- What is the difference between frontend, backend and database?
+- How do different components interact?
+
+what is software architecutre :-
+Before developing any software application, we need to understand how the application will be structured, what components it will contain, what responsibilities each component will have, and how these components will communicate with each other.System architecture is the overall design or blueprint of a software application. It describes the major components of the application, what responsibilities each component has, how these components communicate, how data flows between them, and how the entire application works together.
+To make this possible, we need multiple components:
+- A frontend where users enter URLs.
+- A backend that processes requests and generates short URLs.
+- A database that stores original and shortened URLs.
+- An API that allows the frontend and backend to communicate.
+System architecture helps us decide how these components should be organized and connected.
+
+Why Do Applications Need Architecture?
+A. Maintainability - Maintainability means how easily we can modify, update, debug, and improve an application.
+B. Scalability - Scalability refers to the ability of an application to handle increasing workloads as the number of users, requests, or amount of data increases.
+C. Reusability - Reusability means using existing components or functionality in multiple places instead of implementing the same logic repeatedly.
+D. Security
+E. Easier Testing and Debugging
+Interview Question: Why is software architecture important?
+A good answer would be:
+
+Software architecture provides a structured approach to designing applications. It defines the responsibilities of different components and how they interact. It helps improve maintainability, scalability, reusability, security, and testability. It also reduces unnecessary dependencies between components, making applications easier to modify and extend.
+
+What Are the Components of an Application?
+The exact components depend on the type of application, but a typical web application contains the following:
+1. Frontend
+2. Backend
+3. Database
+4. APIs
+5. External Services (when required)
+
+A. Frontend
+The frontend is the user-facing part of an application. It is responsible for displaying information and allowing users to interact with the application.
+The frontend receives user input and communicates with the backend to perform operations.
+
+B. Backend
+The backend is the server-side part of an application. It handles application processing, business logic, data operations, validation, and communication with other services.
+The backend receives the login request, validates the credentials using stored information, and sends an appropriate response.
+
+C. Database
+A database is an organized system for storing, managing, retrieving, and updating application data.
+We will use PostgreSQL as our database.
+PostgreSQL is a relational database management system (RDBMS). It stores information in structured tables containing rows and columns.
+What is the difference between a database and a DBMS?
+These terms are related but different.
+A database is the organized collection of information.
+A Database Management System (DBMS) is the software used to create, manage, retrieve, and modify that information.
+PostgreSQL is a DBMS that allows us to manage our application's database.
+
+D. APIs
+API stands for Application Programming Interface.
+An API provides a defined way for different software components to communicate with each other.
+Imagine that React and FastAPI are two people who speak different languages. They need a common communication mechanism to exchange information.
+An API provides that mechanism.
+For example, when a user clicks the Shorten button, React sends a request to an API endpoint provided by FastAPI.
+The backend processes the request and sends a response.
+We will explore HTTP methods such as GET, POST, PUT, and DELETE when we start backend development.
+
+E. External Services
+Sometimes an application needs functionality that is already provided by another service.
+Instead of developing everything ourselves, we can integrate external services through their APIs.
+
+How Do Different Components Interact?
+Step 1: User Interacts With the Frontend
+Every interaction begins with a user performing an action.
+
+For example, imagine a user opening an online shopping application and searching for a mobile phone.
+
+The user enters the product name into the search bar and clicks the Search button.
+
+The frontend captures this input and prepares a request containing the search information.
+Step 2: Frontend Sends a Request to the Backend
+The frontend cannot independently access all the application's business logic or perform every operation.
+
+It needs the backend to process the user's request.
+
+Therefore, the frontend sends an HTTP request to the backend through an API.
+
+For example, it might send:
+
+GET /api/products?search=mobile
+
+Here:
+- GET is the HTTP method.
+- /api/products is the API endpoint.
+- search=mobile is the information being requested.
+The backend receives this request and starts processing it.
+Step 3: Backend Processes the Request
+After receiving the request, the backend identifies what operation needs to be performed.
+
+In our example, the user wants to find mobile phones.
+
+The backend processes the request, applies the required business rules, and determines what information needs to be retrieved.
+
+For example, it may check whether the search query is valid and prepare a database query to find matching products.
+
+This processing is performed by the backend's business logic.
+Step 4: Backend Communicates With the Database
+If the requested information is stored in a database, the backend communicates with the database to retrieve it.
+
+For example, the backend requests all products matching the search term "mobile".
+
+The database searches its stored records and returns the matching information.
+
+Suppose the database contains:
+Product ID	Product Name	Price
+101	Samsung Galaxy S24	₹45,000
+102	iPhone 15	₹55,000
+103	OnePlus 12	₹50,000
+
+
+The database returns the matching records to the backend.
+
+An important point: The database generally doesn't communicate directly with the frontend. The backend manages database communication.
+Step 5: Backend Sends a Response to the Frontend
+After receiving the information from the database, the backend prepares a response.
+
+The response usually contains the requested data along with an appropriate HTTP status code.
+
+For example, the backend might return:
+{
+  "products": [
+    {
+      "name": "Samsung Galaxy S24",
+      "price": 45000
+    },
+    {
+      "name": "iPhone 15",
+      "price": 55000
+    }
+  ]
+}
+
+This response is sent to the frontend through the API.
+Step 6: Frontend Displays the Result
+The frontend receives the response and processes the returned information.
+
+It updates the user interface and displays the matching products to the user.
+
+The user can now see the search results.
+
+This completes one complete interaction cycle between the frontend, backend, and database.
+
+             USER
+               |
+               | Performs an action
+               v
+           FRONTEND
+               |
+               | HTTP Request
+               | Through API
+               v
+            BACKEND
+               |
+               | Business Logic
+               |
+               | Database Query
+               v
+            DATABASE
+               |
+               | Returns Data
+               v
+            BACKEND
+               |
+               | Prepares Response
+               |
+               | HTTP Response
+               v
+           FRONTEND
+               |
+               | Updates UI
+               v
+       RESULT DISPLAYED
+             TO USER
+
+
+The frontend sends a request to the backend, the backend communicates with the database, the database returns information, and the backend sends a response to the frontend. This continuous exchange of information allows the application to function.
+
+What Happens If Something Goes Wrong?
+In real-world applications, every operation doesn't necessarily succeed.
+
+For example, imagine a user searches for a product, but the database is unavailable.
+
+What happens?
+
+The backend tries to communicate with the database but cannot retrieve the requested information.
+
+The backend handles this failure and sends an appropriate error response to the frontend.
+
+The frontend receives the error response and displays a meaningful message, such as:
+
+"Unable to load products. Please try again later."
+
+Similarly:
+- If the user enters invalid information, the backend can return a validation error.
+- If the requested product doesn't exist, the backend can return a 404 Not Found response.
+- If the server encounters an unexpected problem, it can return a 500 Internal Server Error.
+This is why proper error handling is important in every application.
+
+
+Important Concepts Behind Component Interaction
+1. API - Provides an interface through which software components communicate.
+2. HTTP/HTTPS - Communication protocols used for exchanging requests and responses over the web.
+3. Request - A message sent by a client asking the server to perform an operation or provide information.
+4. Response - The message returned by the server after processing a request.
+5. JSON - A commonly used format for exchanging structured information.
+6. Database Query - An instruction used to retrieve, insert, update, or delete database information.
+7. Business Logic - Rules and operations that determine how an application behaves.
+
+Interview Perspective
+Question: How do different components of a web application interact with each other?
+
+A good interview answer:
+
+Different components of a web application interact through defined communication mechanisms. The frontend communicates with the backend using APIs, generally through HTTP/HTTPS requests and responses. When a user performs an action, the frontend sends the required information to the backend. The backend processes the request, executes the necessary business logic, and communicates with the database whenever data needs to be stored or retrieved. The database returns the requested information to the backend, which prepares an appropriate response and sends it back to the frontend. Finally, the frontend updates the user interface and displays the result to the user.
+One thing to remember
+Frontend → Backend → Database → Backend → Frontend
+
+This is the fundamental communication flow of a traditional web application.
+
+Once you understand this flow, understanding APIs, HTTP methods, request-response cycles, backend development, and database integration becomes much easier.
+
+

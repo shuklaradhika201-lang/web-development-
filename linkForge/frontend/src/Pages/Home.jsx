@@ -1,7 +1,12 @@
+import Navbar from "../components/navbar"
+import Hero from "../components/Hero"
+import Features from "../components/features"
 function Home() {
   return (
-    <div>
-      <h1>LinkForge Home Page</h1>
+    <div >
+      < Navbar/>
+      < Hero/>
+      < Features/>
     </div>
   )
 }

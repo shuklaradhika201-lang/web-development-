@@ -6,10 +6,12 @@ import Login from "./pages/login";
 function App(){
   return(
     <BrowserRouter>
-        <Routes>
+        <div className=  "w-full min-h-screen bg-[#F9F8FF]">
+          <Routes>
             <Route path="/" element={<Home />}/>
             <Route path="/login" element={<Login />}/>
         </Routes>
+        </div>
     </BrowserRouter>
   )
 }
