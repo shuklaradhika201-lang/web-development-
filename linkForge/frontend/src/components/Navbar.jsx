@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Navbar = () => {
     return (
         <nav className="px-5 py-5">
@@ -6,12 +8,12 @@ const Navbar = () => {
                     <h1>LinkForge</h1>
                 </div>
                 <div className=" flex items-center justify-center gap-10">
-                    <a href="">Home</a>
-                    <a href="">Shorten URL</a>
-                    <a href="">Features</a>
-                    <a href="">About Us</a>
-                    <a href="">Login</a>
-                    <a href="">SignUp</a>
+                    <a href="#home">Home</a>
+                    <a href="#shorten">Shorten URL</a>
+                    <a href="#features">Features</a>
+                    <a href="#about">About Us</a>
+                    <Link to="/login"> Login</Link>
+                    <Link to="/signup">SignUp</Link>
                 </div>
             </div>
         </nav>

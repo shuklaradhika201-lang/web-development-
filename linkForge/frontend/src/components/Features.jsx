@@ -1,7 +1,7 @@
 
 const Features = () => {
   return (
-    <section className="ml-16 space-x-3 space-y-3 mt-10">
+    <section className="ml-16 space-x-3 space-y-3 mt-10" id="features">
       <h4 className="text-[#17172E] text-3xl">Everything You Need to <span className="text-[#6C3BFF]">manage</span> Your Links</h4>
       <p className="text-[#6B7280] text-2xl">Powerful yet simple tools to make your link management easier.</p>
       <div className="grid grid-cols-3 gap-6">

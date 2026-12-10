@@ -1,0 +1,16 @@
+posts : list[dict]=[
+    {
+        "id":1,
+        "author" : "corey"
+        "title" : "FastAPI is awesome"
+        "content" : "this framework is really easy to use and super fast"
+        "date_posted" : "april 29 2026", 
+    },
+    {
+        "id":2,
+        "author" : "corey"
+        "title" : "FastAPI is awesome"
+        "content" : "this framework is really easy to use and super fast"
+        "date_posted" : "april 29 2026", 
+    },
+]
